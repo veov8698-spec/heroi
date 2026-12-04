@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deserto Escaldante 3D • Herói, Capa Física &amp; Voo HeroicFlight</title>
+  <link rel="stylesheet" href="css/style.css?v=126" />
+</head>
+<body class="in-main-menu">
+  <div id="canvas-wrap"></div>
+
+  <!-- Overlays sutis de Laser e Velocidade -->
+  <div id="laser-dof-overlay" aria-hidden="true"></div>
+  <div id="laser-vignette" aria-hidden="true"></div>
+  <div id="speed-blur-overlay" aria-hidden="true"></div>
+
+  <!-- MENU PRINCIPAL DARK VERMELHO & PRETO TÁTICO (Personagem 3D de costas à direita exibindo o símbolo!) -->
+  <div id="main-menu-overlay" aria-label="Menu Principal">
+    <div class="menu-dark-scrim" aria-hidden="true"></div>
+    <div class="menu-grid-lines" aria-hidden="true"></div>
+
+    <div class="menu-left-col">
+      <div class="menu-brand">
+        <div class="menu-tag">
+          <span class="menu-tag-dot"></span>
+          <span>PROTOCOLO CRIMSON // TÁTICO 3D</span>
+        </div>
+        <h1 class="menu-title">MARCA <span class="menu-title-red">SOMBRIA</span></h1>
+        <p class="menu-subtitle">SOBREVIVÊNCIA • VOO SUPERSÔNICO • DOMÍNIO COLOSSAL</p>
+        <div class="menu-divider"></div>
+      </div>
+
+      <!-- Ações Principais -->
+      <nav class="menu-nav" id="menu-nav-main" aria-label="Opções do Menu">
+        <button class="menu-btn menu-btn-primary" id="btn-menu-start" type="button">
+          <span class="menu-btn-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="6 4 20 12 6 20 6 4" fill="currentColor" fill-opacity="0.24"></polygon>
+            </svg>
+          </span>
+          <span class="menu-btn-text">
+            <span class="menu-btn-label">INICIAR JOGO</span>
+            <span class="menu-btn-desc">Entrar em campo imediatamente</span>
+          </span>
+          <span class="menu-btn-arrow" aria-hidden="true">›</span>
+        </button>
+
+        <button class="menu-btn menu-btn-story" id="btn-menu-story" type="button">
+          <span class="menu-btn-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+              <line x1="9" y1="7" x2="16" y2="7"></line>
+              <line x1="9" y1="11" x2="14" y2="11"></line>
+            </svg>
+          </span>
+          <span class="menu-btn-text">
+            <span class="menu-btn-label">HISTÓRIA <span class="menu-badge-soon">EM BREVE</span></span>
+            <span class="menu-btn-desc">Campanha cinematográfica classificada</span>
+          </span>
+          <span class="menu-btn-lock" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="11" width="16" height="10" rx="2"></rect>
+              <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+            </svg>
+          </span>
+        </button>
+
+        <button class="menu-btn" id="btn-menu-settings" type="button">
+          <span class="menu-btn-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </span>
+          <span class="menu-btn-text">
+            <span class="menu-btn-label">CONFIGURAÇÕES</span>
+            <span class="menu-btn-desc">Gráficos, sensibilidade, áudio e traje</span>
+          </span>
+          <span class="menu-btn-arrow" aria-hidden="true">›</span>
+        </button>
+      </nav>
+
+      <!-- Aviso Tático do Modo História -->
+      <div class="menu-story-notice hidden" id="menu-story-notice" role="status">
+        <div class="notice-head">
+          <span class="notice-code">ARQUIVO // 00-CRIMSON</span>
+          <span class="menu-badge-soon">EM BREVE</span>
+        </div>
+        <p>A campanha narrativa da Marca Sombria está sendo forjada. Em breve você desvendará a origem do símbolo, os vulcões de enxofre e o domínio de Júpiter.</p>
+      </div>
+
+      <!-- Painel Tático de Configurações (Abre no lado esquerdo sem tapar o personagem!) -->
+      <section class="menu-settings-panel hidden" id="menu-settings-panel" aria-label="Configurações">
+        <div class="menu-set-header">
+          <span class="menu-set-title">CONFIGURAÇÕES TÁTICAS</span>
+          <button class="menu-set-close" id="btn-menu-settings-close" type="button">← VOLTAR</button>
+        </div>
+
+        <div class="menu-set-group">
+          <label class="menu-set-label">Qualidade Gráfica</label>
+          <div class="menu-seg-row" id="menu-quality-row">
+            <button class="menu-seg-btn active" data-quality="high" type="button">Alta</button>
+            <button class="menu-seg-btn" data-quality="balanced" type="button">Equilibrada</button>
+            <button class="menu-seg-btn" data-quality="performance" type="button">Desempenho</button>
+          </div>
+        </div>
+
+        <div class="menu-set-group">
+          <div class="menu-set-label-row">
+            <label class="menu-set-label" for="menu-sens-range">Sensibilidade da Câmera</label>
+            <span class="menu-set-val" id="menu-sens-val">1.00x</span>
+          </div>
+          <input class="menu-range" id="menu-sens-range" type="range" min="0.4" max="2.2" step="0.05" value="1.0" />
+        </div>
+
+        <div class="menu-set-group">
+          <div class="menu-set-label-row">
+            <label class="menu-set-label">Áudio &amp; Efeitos Sonoros</label>
+            <button class="menu-toggle-btn active" id="btn-menu-audio" type="button">LIGADO</button>
+          </div>
+        </div>
+
+        <div class="menu-set-group">
+          <label class="menu-set-label">Personagem / Símbolo em Exibição</label>
+          <div class="menu-char-row" id="menu-char-row">
+            <button class="menu-char-pill active" data-menu-char="hero_original" type="button">Guerreiro Original</button>
+            <button class="menu-char-pill" data-menu-char="hero_trage" type="button">Traje Sombrio</button>
+            <button class="menu-char-pill" data-menu-char="hero_scarred" type="button">Guerreiro Ferido</button>
+            <button class="menu-char-pill" data-menu-char="hero_peacock" type="button">Peacock</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Barra Tática Discreta de Construção do Mapa (aparece apenas ao clicar em INICIAR JOGO!) -->
+      <div class="menu-world-progress hidden" id="menu-world-progress" aria-live="polite">
+        <div class="menu-wp-row">
+          <span class="menu-wp-label" id="menu-wp-label">INICIALIZANDO MAPA 3D...</span>
+          <span class="menu-wp-pct" id="menu-wp-pct">0%</span>
+        </div>
+        <div class="menu-wp-track"><div class="menu-wp-fill" id="menu-wp-fill"></div></div>
+      </div>
+
+      <div class="menu-footer">
+        <span>SYS // WEBGL PBR</span>
+        <span class="menu-foot-sep">•</span>
+        <span>TECLA <kbd>P</kbd> CONTROLES EM JOGO</span>
+      </div>
+    </div>
+
+    <div class="menu-right-badge" aria-hidden="true">
+      <span class="menu-right-code">SUJEITO // 01</span>
+      <span class="menu-right-sub" id="menu-char-readout">SINCRONIZANDO SUJEITO...</span>
+    </div>
+  </div>
+
+  <!-- Seta Tática Central Discreta -->
+  <div id="tactical-reticle" aria-hidden="true">
+    <svg id="tactical-svg" width="46" height="46" viewBox="0 0 54 54" fill="none">
+      <path d="M27 7 L34 19 L27 15.5 L20 19 Z" fill="#38bdf8" class="tac-arrow" />
+      <path d="M12 22 L8 27 L12 32" stroke="rgba(248,250,252,0.65)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M42 22 L46 27 L42 32" stroke="rgba(248,250,252,0.65)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="27" cy="27" r="2.1" fill="#f8fafc" class="tac-dot" />
+      <circle cx="27" cy="27" r="7.2" stroke="rgba(56,189,248,0.48)" stroke-width="1.1" stroke-dasharray="4 3" class="tac-ring" />
+    </svg>
+  </div>
+
+  <!-- UI/UX Minimalista AAA: Apenas o Botão de Engrenagem no Canto Superior Direito (abre todas as informações e configurações!) -->
+  <div class="hud-top-right">
+    <button class="gear-btn" id="btn-toggle-panel" title="Configurações, Status &amp; Controles [P]" aria-label="Abrir Configurações">
+      <svg class="gear-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3"></circle>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+      </svg>
+    </button>
+
+    <!-- Painel Unificado da Engrenagem (Inicia fechado para tela 100% limpa!) -->
+    <aside class="glass-card selector-panel collapsed" id="selector-panel">
+      <div class="gear-panel-header">
+        <span class="gear-panel-title">⚙️ Central de Status &amp; Controles</span>
+        <span class="gear-panel-sub">Tecla <kbd>P</kbd> abre/fecha</span>
+      </div>
+
+      <!-- 1. Telemetria & Status em Tempo Real -->
+      <div class="sec-title">Telemetria &amp; Estado Atual</div>
+      <div class="status-card-inline">
+        <div class="status-row">
+          <span class="dot" id="state-dot"></span>
+          <span class="label">MODO:</span>
+          <strong id="hud-mode" class="accent-cyan">SOLO (8 DIREÇÕES MIXAMO)</strong>
+        </div>
+        <div class="status-row">
+          <span class="label">ANIMAÇÃO:</span>
+          <strong id="hud-anim" class="accent-amber">IDLE</strong>
+        </div>
+        <div class="status-row">
+          <span class="label">TRAJE ATUAL:</span>
+          <strong id="hud-char" class="accent-red">Guerreiro Original</strong>
+        </div>
+      </div>
+
+      <div class="metrics-row-inline">
+        <div class="metric">
+          <span class="m-val" id="hud-speed">0</span>
+          <span class="m-lbl">KM/H</span>
+        </div>
+        <div class="metric">
+          <span class="m-val" id="hud-alt">0.0</span>
+          <span class="m-lbl">ALT (M)</span>
+        </div>
+        <div class="metric">
+          <span class="m-val" id="hud-fps">60</span>
+          <span class="m-lbl">FPS</span>
+        </div>
+      </div>
+
+      <!-- 2. Ações Rápidas -->
+      <div class="sec-title" style="margin-top:10px;">Ações Rápidas</div>
+      <div class="quick-actions-grid">
+        <button class="pill-btn accent-btn" id="btn-lock-mouse" title="Ativar/Liberar Mira 360°">🎯 Mira 360°</button>
+        <button class="pill-btn" id="btn-cam-mode" title="Trocar Câmera [V]">🎥 Câmera [V]</button>
+        <button class="pill-btn" id="btn-loco-mode" title="Alternar 8-Direções / Livre 360° [G]">🧭 8-Dir [G]</button>
+        <button class="pill-btn laser-btn" id="btn-laser" title="Laser Cinemático [L]">🔴 Laser [L]</button>
+        <button class="pill-btn laser-btn" id="btn-supersonic2" title="Supersônico 2 Mach 2 Vermelho [X]">⚡ Mach 2 [X]</button>
+        <button class="pill-btn accent-btn" id="btn-orbit" title="Sair para Órbita Espacial / Voltar [O]">🚀 Órbita [O]</button>
+        <button class="pill-btn accent-btn" id="btn-solar-zoom" title="Super Zoom Espacial Sol -> Terra 4K &amp; Lua [Z]">🌌 Zoom Sol [Z]</button>
+        <button class="pill-btn laser-btn" id="btn-equip-suit" title="Equipar / Remover Traje (Imune aos Tornados de Júpiter) [K]">🩸 Traje [K]</button>
+        <button class="pill-btn" id="btn-storm" title="Ir para a Tempestade de Areia [T]">🌪️ Tempestade [T]</button>
+        <button class="pill-btn" id="btn-volcano" title="Ir para o Mega Vulcão de Enxofre [U]">🌋 Vulcão [U]</button>
+        <button class="pill-btn laser-btn" id="btn-dragon" title="Chamar / Dispensar Dragão Colossal [N]">🐉 Dragão [N]</button>
+        <button class="pill-btn" id="btn-creatures" title="Ir até um Rebanho de 4 Criaturas Blindadas [B]">🦏 Criaturas [B]</button>
+        <button class="pill-btn laser-btn" id="btn-jupiter-boss" title="Alternar Boss: Verme Abissal VORYX [Espaço] / Tubarão KRAZOTH [Júpiter] [Y]" style="grid-column: span 2;">🪱 Boss: Verme Abissal [Espaço] [Y]</button>
+        <button class="pill-btn laser-btn" id="btn-test-regen" title="Simular Dano do Tornado &amp; Regeneração Orgânica [H]">🩹 Ferir/Curar [H]</button>
+        <button class="pill-btn accent-btn" id="btn-open-menu" title="Voltar ao Menu Principal" style="grid-column: span 2;">🏠 Menu Principal</button>
+      </div>
+
+      <!-- 3. Escolher Traje / Personagem -->
+      <div class="sec-title" style="margin-top:10px;">Escolher Traje / Personagem</div>
+      <div class="char-grid" id="char-grid">
+        <button class="char-card active" data-char="hero_original" style="grid-column: span 2;">
+          <span class="char-icon">🔥</span>
+          <span class="char-name">Guerreiro Original</span>
+          <span class="char-sub">Padrão • Fere nos Tornados &amp; Regenera</span>
+        </button>
+        <button class="char-card" data-char="hero_scarred" style="grid-column: span 2;">
+          <span class="char-icon">🩸</span>
+          <span class="char-name">Guerreiro Ferido</span>
+          <span class="char-sub">Estado Dilacerado • Regeneração &amp; Vapor</span>
+        </button>
+        <button class="char-card" data-char="hero_trage">
+          <span class="char-icon">🦇</span>
+          <span class="char-name">Herói com Traje</span>
+          <span class="char-sub">Imune em Júpiter • Capa Física</span>
+        </button>
+        <button class="char-card" data-char="hero_cyber">
+          <span class="char-icon">⚡</span>
+          <span class="char-name">Traje Cibernético</span>
+          <span class="char-sub">Imune • Armadura Futurista</span>
+        </button>
+        <button class="char-card" data-char="hero_peacock" style="grid-column: span 2;">
+          <span class="char-icon">🦚</span>
+          <span class="char-name">Peacock (Combate)</span>
+          <span class="char-sub">34 Animações • LMB/1 Leve • Q/2 Pesado • RMB/3 Magia</span>
+        </button>
+      </div>
+
+      <div class="sec-title" style="margin-top:10px;">Variação de Cor do Traje</div>
+      <div class="tint-row" id="tint-row">
+        <button class="tint-swatch active" data-tint="original" title="Cor Original" style="background:linear-gradient(135deg,#fff,#94a3b8);"></button>
+        <button class="tint-swatch" data-tint="crimson" title="Rubro Carmesim" style="background:#dc2626;"></button>
+        <button class="tint-swatch" data-tint="obsidian" title="Obsidiana" style="background:#1e293b;"></button>
+        <button class="tint-swatch" data-tint="cobalt" title="Aço Cobalto" style="background:#2563eb;"></button>
+        <button class="tint-swatch" data-tint="gold" title="Ouro Solar" style="background:#eab308;"></button>
+        <button class="tint-swatch" data-tint="emerald" title="Esmeralda" style="background:#10b981;"></button>
+      </div>
+
+      <div class="sec-title" style="margin-top:10px;">Importar do Mixamo (.GLB / .FBX)</div>
+      <div class="mixamo-row">
+        <label class="upload-btn" for="custom-model-input">📂 Carregar Modelo</label>
+        <input type="file" id="custom-model-input" accept=".glb,.gltf,.fbx" hidden />
+        <a class="mixamo-link" href="https://www.mixamo.com/#/" target="_blank" rel="noopener">🌐 Abrir Mixamo</a>
+      </div>
+
+      <!-- 4. Testar Animações -->
+      <div class="sec-title" style="margin-top:10px;">Testar Animações (Mixamo &amp; HeroicFlight)</div>
+      <div class="anim-pills" id="anim-pills">
+        <button class="anim-pill" data-preview="Idle">Parado</button>
+        <button class="anim-pill" data-preview="Walk_Fwd">Andar ↑</button>
+        <button class="anim-pill" data-preview="Walk_Bwd">Andar ↓</button>
+        <button class="anim-pill" data-preview="Walk_Left">Andar ←</button>
+        <button class="anim-pill" data-preview="Walk_Right">Andar →</button>
+        <button class="anim-pill" data-preview="Run_Fwd">Correr ↑</button>
+        <button class="anim-pill" data-preview="Run_Bwd">Correr ↓</button>
+        <button class="anim-pill" data-preview="Run_Left">Correr ←</button>
+        <button class="anim-pill" data-preview="Run_Right">Correr →</button>
+        <button class="anim-pill" data-preview="Sprint_Fwd">Sprint</button>
+        <button class="anim-pill" data-preview="Jump">Pular</button>
+        <button class="anim-pill" data-preview="Jump_Run">Pulo Correndo</button>
+        <button class="anim-pill" data-preview="Jump_Bwd">Pulo Trás</button>
+        <button class="anim-pill flight" data-preview="Flight_Idle">Pairar</button>
+        <button class="anim-pill flight" data-preview="Flight_Hover">Voo Lento</button>
+        <button class="anim-pill flight" data-preview="Flight_Fast">Superman</button>
+        <button class="anim-pill flight" data-preview="Flight_CurveL">Curva Voo ←</button>
+        <button class="anim-pill flight" data-preview="Flight_CurveR">Curva Voo →</button>
+        <button class="anim-pill flight" data-preview="Flight_DodgeL">Esquiva ←</button>
+        <button class="anim-pill flight" data-preview="Flight_DodgeR">Esquiva →</button>
+        <button class="anim-pill flight" data-preview="Hero_Land">Pouso Herói</button>
+      </div>
+
+      <!-- 5. Atalhos & Controles -->
+      <div class="sec-title" style="margin-top:10px;">Atalhos &amp; Controles</div>
+      <div class="controls-list-inline">
+        <div class="c-item"><kbd>Clique</kbd> Câmera 360° (<kbd>ESC</kbd>/<kbd>Tab</kbd> libera)</div>
+        <div class="c-item"><kbd>Botão Dir.</kbd> / <kbd>L</kbd> Laser Cinemático</div>
+        <div class="c-item"><kbd>WASD</kbd> Andar 8-Dir / Curvar &amp; Loop 360° no Voo</div>
+        <div class="c-item"><kbd>Shift</kbd> Correr / Voo Rápido (Turbo Manual: <kbd>2x Shift</kbd> ou <kbd>X</kbd>)</div>
+        <div class="c-item"><kbd>Espaço</kbd> Pular (2x: Voar) / Subir até o Espaço</div>
+        <div class="c-item"><kbd>F</kbd> Voar / Pouso • <kbd>K</kbd> Traje • <kbd>C</kbd>/<kbd>M</kbd> Portal Cavalo • <kbd>E</kbd> Montar Cavalo/Dragão • <kbd>N</kbd> Dragão • <kbd>U</kbd> Vulcão • <kbd>T</kbd> Tempestade • <kbd>O</kbd> Órbita • <kbd>J</kbd> Júpiter • <kbd>Y</kbd> Alternar Boss (Serpente/Tubarão) • <kbd>R</kbd> Reset</div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Overlay cinematográfico da cutscene do Boss de Júpiter (VORYX / KRAZOTH — SEM barra de vida!) -->
+  <div id="krazoth-cinematic" aria-hidden="true">
+    <div class="krazoth-bar krazoth-bar-top"></div>
+    <div class="krazoth-bar krazoth-bar-bot"></div>
+    <div id="krazoth-title">
+      <span class="krazoth-name" id="krazoth-name-text">VORYX</span>
+      <span class="krazoth-rule"></span>
+    </div>
+  </div>
+
+  <!-- Bibliotecas Three.js locais -->
+  <script src="libs/three.min.js"></script>
+  <script src="libs/fflate.min.js"></script>
+  <script src="libs/GLTFLoader.js"></script>
+  <script src="libs/FBXLoader.js"></script>
+  <script src="js/cape_cloth.js?v=91"></script>
+  <script src="js/laser_fx.js?v=110"></script>
+  <script src="js/flight_fx.js?v=124"></script>
+  <script src="js/heat_aura.js?v=144"></script>
+  <script src="js/io_volcano.js?v=133"></script>
+  <script src="js/giant_fossils.js?v=133"></script>
+  <script src="js/desert_world.js?v=146"></script>
+  <script src="js/armored_creatures.js?v=145"></script>
+  <script src="js/jupiter_interior.js?v=137"></script>
+  <script src="js/krazoth_boss.js?v=144"></script>
+  <script src="js/solar_zoom.js?v=132"></script>
+  <script src="js/horse_summon.js?v=144"></script>
+  <script src="js/dragon_summon.js?v=116"></script>
+  <script src="js/island_app.js?v=149"></script>
+</body>
+</html>
